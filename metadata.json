@@ -1,0 +1,7 @@
+{
+  "name": "Smart Appliance Hub",
+  "description": "A sleek, minimalist control center for high-end kitchen appliances, featuring an AI-powered Cooking Assistant and manual guide.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
