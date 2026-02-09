@@ -1,14 +1,23 @@
 
 import React from 'react';
 
+interface SubMenuItem {
+  label: string;
+  url: string;
+}
+
 interface SubMenuViewProps {
   title: string;
-  items: string[];
+  items: SubMenuItem[];
   onBack: () => void;
   onHome: () => void;
 }
 
 const SubMenuView: React.FC<SubMenuViewProps> = ({ title, items, onBack, onHome }) => {
+  const handleItemClick = (url: string) => {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <div className="flex flex-col h-full animate-fadeIn justify-between">
       <div className="flex flex-col h-full">
@@ -21,11 +30,13 @@ const SubMenuView: React.FC<SubMenuViewProps> = ({ title, items, onBack, onHome 
           {items.map((item, idx) => (
             <button
               key={idx}
+              onClick={() => handleItemClick(item.url)}
               className="w-full bg-[#000B2A] text-white py-3 md:py-3.5 px-4 rounded-xl text-center font-bold text-[10px] md:text-[11px] uppercase tracking-wide
                          shadow-[0_8px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.4)]
-                         hover:scale-[1.02] transition-all duration-300 active:scale-95 border border-white/5"
+                         hover:scale-[1.02] transition-all duration-300 active:scale-95 border border-white/5 group relative overflow-hidden"
             >
-              {item}
+              <span className="relative z-10">{item.label}</span>
+              <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
             </button>
           ))}
         </div>
